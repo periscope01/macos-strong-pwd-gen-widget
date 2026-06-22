@@ -1,0 +1,12 @@
+# Xcode
+build/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+# OS X
+.DS_Store
+
+# User-specific
+*.swp

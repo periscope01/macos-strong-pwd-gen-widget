@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="drag-region">
+        <div class="header">
+            <div class="title">PwdGen</div>
+        </div>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="content">
+        <div class="settings-panel">
+            <div class="tabs">
+                <button class="tab active" data-mode="characters">Characters</button>
+                <button class="tab" data-mode="words">Words</button>
+            </div>
+            
+            <div class="setting-row">
+                <label id="length-label">Length: <span id="length-val">16</span></label>
+                <input type="range" id="length-slider" min="6" max="64" value="16">
+            </div>
+
+            <!-- Character Mode Settings -->
+            <div id="char-settings" class="settings-group active">
+                <label class="toggle"><input type="checkbox" id="chk-upper" checked> Uppercase (A-Z)</label>
+                <label class="toggle"><input type="checkbox" id="chk-lower" checked> Lowercase (a-z)</label>
+                <label class="toggle"><input type="checkbox" id="chk-num" checked> Numbers (0-9)</label>
+                <label class="toggle"><input type="checkbox" id="chk-sym" checked> Symbols (!@#$)</label>
+                <label class="toggle" style="grid-column: span 2;"><input type="checkbox" id="chk-char-random-case"> Fully Random Case</label>
+            </div>
+
+            <!-- Word Mode Settings -->
+            <div id="word-settings" class="settings-group">
+                <div class="setting-row" style="grid-column: span 2;">
+                    <label>Language:</label>
+                    <select id="word-lang" class="custom-select">
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                    </select>
+                </div>
+                <label class="toggle"><input type="checkbox" id="chk-word-num" checked> Add Numbers</label>
+                <label class="toggle"><input type="checkbox" id="chk-word-sym"> Add Symbols</label>
+                <label class="toggle"><input type="checkbox" id="chk-word-cap" checked> Capitalize</label>
+                <label class="toggle"><input type="checkbox" id="chk-word-random-case"> Random Case</label>
+            </div>
+            
+            <div class="actions">
+                <button id="btn-refresh" class="primary-btn">Refresh List</button>
+                <button id="btn-copy-random" class="secondary-btn">Copy Random</button>
+            </div>
+        </div>
+
+        <div class="password-list" id="password-list">
+            <!-- Password items will be injected here -->
+        </div>
+    </div>
+    
+    <script src="words.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

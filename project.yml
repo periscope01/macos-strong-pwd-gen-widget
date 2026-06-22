@@ -1,0 +1,31 @@
+name: PwdGen
+options:
+  bundleIdPrefix: com.antigravity
+  deploymentTarget:
+    macOS: 14.0
+targets:
+  PwdGen:
+    type: application
+    platform: macOS
+    sources: [App, Shared]
+    dependencies:
+      - target: PwdGenWidget
+    settings:
+      base:
+        INFOPLIST_FILE: App/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.antigravity.PwdGen
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: YES
+
+  PwdGenWidget:
+    type: app-extension
+    platform: macOS
+    sources: [Widget, Shared]
+    settings:
+      base:
+        INFOPLIST_FILE: Widget/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.antigravity.PwdGen.PwdGenWidget
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        SKIP_INSTALL: YES
